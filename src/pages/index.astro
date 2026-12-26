@@ -48,6 +48,18 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
         <p class="mt-4 max-w-xs text-muted">
           Convierto datos dispersos en información confiable para decidir.
         </p>
+        {
+          profile.data.stages && (
+            <ol class="flow mt-6" aria-label="Etapas de mi trabajo">
+              {profile.data.stages.map((st) => (
+                <li class="flow-step">
+                  <i class={`${st.icon} text-[0.7rem] text-cobalt`} aria-hidden="true" />
+                  {st.label}
+                </li>
+              ))}
+            </ol>
+          )
+        }
 
         <nav class="mt-16 hidden lg:block" aria-label="Secciones">
           <ul class="flex flex-col gap-1">
@@ -129,7 +141,10 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
               {profile.data.stats.map((s) => (
                 <div class="rounded-lg border border-line bg-raised px-4 py-3">
                   <dt class="text-xs text-muted">{s.label}</dt>
-                  <dd class="font-display text-2xl font-semibold tracking-tight tabular-nums">
+                  <dd
+                    class="font-display text-2xl font-semibold tracking-tight tabular-nums"
+                    data-count={s.value}
+                  >
                     {s.value}
                   </dd>
                 </div>
@@ -174,6 +189,9 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
                         <ol class="arch" aria-label="Flujo de datos">
                           {data.architecture.map((a) => (
                             <li class="arch-step">
+                              {a.icon && (
+                                <i class={`${a.icon} mb-1 text-cobalt`} aria-hidden="true" />
+                              )}
                               <span class="block text-sm font-medium">{a.step}</span>
                               <span class="block text-xs text-muted">{a.detail}</span>
                             </li>
@@ -378,5 +396,38 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
     );
     document.querySelectorAll('main section[id]').forEach((s) => observer.observe(s));
     setActive('sobre-mi');
+  </script>
+  <script>
+    // Count stats up from zero when they scroll into view; final values stay in the HTML.
+    const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window) {
+      const run = (el: HTMLElement) => {
+        const raw = el.dataset.count ?? '';
+        const target = Number(raw.replace(/[^\d]/g, ''));
+        const suffix = raw.replace(/^[\d.\s]+/, '');
+        const pad = /\s/.test(raw) ? ' ' : '';
+        const start = performance.now();
+        const step = (now: number) => {
+          const p = Math.min((now - start) / 1200, 1);
+          const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          el.textContent = `${v.toLocaleString('es-CL')}${suffix ? pad + suffix : ''}`;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              run(e.target as HTMLElement);
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.6 },
+      );
+      counters.forEach((el) => io.observe(el));
+    }
   </script>
 </Layout>

@@ -23,5 +23,27 @@
       "value": "2.969",
       "label": "pruebas por carga"
     }
+  ],
+  "stages": [
+    {
+      "label": "Ingesta",
+      "icon": "fa-solid fa-file-import"
+    },
+    {
+      "label": "Modelado",
+      "icon": "fa-solid fa-sitemap"
+    },
+    {
+      "label": "Calidad",
+      "icon": "fa-solid fa-circle-check"
+    },
+    {
+      "label": "Métricas",
+      "icon": "fa-solid fa-chart-line"
+    },
+    {
+      "label": "Gobernanza",
+      "icon": "fa-solid fa-shield-halved"
+    }
   ]
 }

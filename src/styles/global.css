@@ -119,6 +119,49 @@
     @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-cobalt;
   }
 
+  /* Header strip: stages joined by connectors with a travelling data point. */
+  .flow {
+    @apply flex max-w-sm flex-wrap items-center gap-y-2 text-xs font-medium text-muted;
+  }
+
+  .flow-step {
+    @apply relative flex items-center gap-1.5 rounded-full border border-line bg-raised px-2.5 py-0.5;
+  }
+
+  .flow-step:not(:last-child) {
+    @apply mr-6;
+  }
+
+  .flow-step:not(:last-child)::after,
+  .arch-step:not(:last-child)::before {
+    content: '';
+    @apply absolute h-1.5 w-1.5 rounded-full bg-cobalt;
+    animation: data-hop 2s linear infinite;
+  }
+
+  .flow-step:not(:last-child)::after {
+    left: 100%;
+    top: calc(50% - 3px);
+  }
+
+  .flow-step:not(:last-child)::before {
+    content: '';
+    @apply absolute left-full h-px w-6 bg-line;
+    top: 50%;
+  }
+
+  .flow-step:nth-child(2)::after {
+    animation-delay: 0.5s;
+  }
+
+  .flow-step:nth-child(3)::after {
+    animation-delay: 1s;
+  }
+
+  .flow-step:nth-child(4)::after {
+    animation-delay: 1.5s;
+  }
+
   /* Case study: labelled rows and a left-to-right architecture flow. */
   .case-body {
     @apply mt-8 flex flex-col gap-6;
@@ -156,6 +199,29 @@
     content: '';
     @apply absolute top-full left-4 h-4 w-px bg-cobalt sm:top-1/2 sm:left-full sm:h-px sm:w-6;
   }
+
+  /* Travelling data point: down the connector on mobile, across it from sm up. */
+  .arch-step:not(:last-child)::before {
+    left: calc(1rem - 2.5px);
+    top: 100%;
+    animation-name: data-drop;
+  }
+
+  @media (min-width: 40rem) {
+    .arch-step:not(:last-child)::before {
+      left: 100%;
+      top: calc(50% - 3px);
+      animation-name: data-hop;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow-step::after,
+    .arch-step::before {
+      animation: none;
+      display: none;
+    }
+  }
 }
 
 /* Fuera de las capas para ganarle a las utilidades w-8 y text-muted. */
@@ -166,4 +232,38 @@
 
 .nav-link.is-active .nav-label {
   color: var(--ink);
+}
+
+@keyframes data-hop {
+  from {
+    transform: translateX(-6px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(1.5rem);
+    opacity: 0;
+  }
+}
+
+@keyframes data-drop {
+  from {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
 }

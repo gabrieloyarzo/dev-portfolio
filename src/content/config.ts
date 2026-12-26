@@ -56,6 +56,8 @@ export const profile = defineCollection({
     phone: z.string(),
     summary: z.string(),
     stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
+    // Work stages shown as the header strip; icon is a Font Awesome class.
+    stages: z.array(z.object({ label: z.string(), icon: z.string() })).optional(),
   }),
 });
 
@@ -114,7 +116,9 @@ export const cases = defineCollection({
     summary: z.string(),
     problem: z.string(),
     data: z.string(),
-    architecture: z.array(z.object({ step: z.string(), detail: z.string() })),
+    architecture: z.array(
+      z.object({ step: z.string(), detail: z.string(), icon: z.string().optional() }),
+    ),
     quality: z.string(),
     results: z.array(z.string()),
     ongoing: z.array(z.string()).default([]),

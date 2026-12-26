@@ -10,19 +10,23 @@
   "architecture": [
     {
       "step": "Fuentes",
-      "detail": "SAP ECC, sistema clínico, pagadores"
+      "detail": "SAP ECC, sistema clínico, pagadores",
+      "icon": "fa-solid fa-server"
     },
     {
       "step": "Ingesta",
-      "detail": "Python, dlt, Airflow"
+      "detail": "Python, dlt, Airflow",
+      "icon": "fa-solid fa-right-left"
     },
     {
       "step": "Capas",
-      "detail": "bronze, silver y gold en dbt"
+      "detail": "bronze, silver y gold en dbt",
+      "icon": "fa-solid fa-layer-group"
     },
     {
       "step": "Consumo",
-      "detail": "Power BI, correo, Esenda"
+      "detail": "Power BI, correo, Esenda",
+      "icon": "fa-solid fa-chart-column"
     }
   ],
   "quality": "483 modelos dbt con 2.969 pruebas en cada carga, monitoreo nocturno con Elementary y Grafana, y respaldos en un servidor dedicado on-premise.",
