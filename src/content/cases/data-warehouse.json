@@ -1,0 +1,51 @@
+{
+  "order": 1,
+  "featured": true,
+  "title": "Data warehouse institucional",
+  "context": "Clínica Alemana Osorno",
+  "period": "2026 – hoy",
+  "summary": "Una sola fuente de datos para finanzas, gestión y áreas clínicas, construida y operada de punta a punta.",
+  "problem": "Los datos estaban repartidos entre el ERP, el sistema clínico y portales externos. Cada reporte dependía de extracciones manuales y consolidaciones en Excel.",
+  "data": "12 fuentes internas y externas, entre ellas SAP ECC, el sistema clínico y portales de pagadores, con unos 262 millones de registros y carga diaria.",
+  "architecture": [
+    {
+      "step": "Fuentes",
+      "detail": "SAP ECC, sistema clínico, pagadores"
+    },
+    {
+      "step": "Ingesta",
+      "detail": "Python, dlt, Airflow"
+    },
+    {
+      "step": "Capas",
+      "detail": "bronze, silver y gold en dbt"
+    },
+    {
+      "step": "Consumo",
+      "detail": "Power BI, correo, Esenda"
+    }
+  ],
+  "quality": "483 modelos dbt con 2.969 pruebas en cada carga, monitoreo nocturno con Elementary y Grafana, y respaldos en un servidor dedicado on-premise.",
+  "results": [
+    "Datos listos antes de las 07:00, todos los días.",
+    "15 reportes automáticos que reciben 21 personas.",
+    "Integración con Esenda para la Cuenta Médica Electrónica: unas 30 cuentas al mes.",
+    "Extracciones manuales desde SAP y portales reemplazadas por pipelines."
+  ],
+  "ongoing": [
+    "Capa semántica en Cube para unificar las métricas de negocio con las áreas.",
+    "Definiciones comunes y un responsable por área para cada métrica."
+  ],
+  "stack": [
+    "Python",
+    "dlt",
+    "Airflow",
+    "dbt",
+    "PostgreSQL",
+    "Elementary",
+    "Cube",
+    "Power BI",
+    "Grafana",
+    "SAP ECC"
+  ]
+}

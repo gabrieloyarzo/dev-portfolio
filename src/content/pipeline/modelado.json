@@ -1,7 +1,0 @@
-{
-  "order": 2,
-  "stage": "Modelado",
-  "description": "Ordeno los datos en capas bronze, silver y gold con modelado dimensional: 483 modelos en dbt.",
-  "tools": ["dbt", "PostgreSQL", "SQL"],
-  "inProgress": false
-}

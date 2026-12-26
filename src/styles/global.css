@@ -119,108 +119,42 @@
     @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-cobalt;
   }
 
-  .badge-progress {
-    @apply rounded-full border border-signal/50 px-2 text-xs leading-5 font-medium text-signal;
+  /* Case study: labelled rows and a left-to-right architecture flow. */
+  .case-body {
+    @apply mt-8 flex flex-col gap-6;
   }
 
-  /* Header strip: stages joined by connectors with a moving packet. */
-  .flow {
-    @apply flex max-w-sm flex-wrap items-center gap-y-2 text-xs font-medium text-muted;
+  .case-body > div {
+    @apply grid gap-1 sm:grid-cols-[8.5rem_1fr] sm:gap-6;
   }
 
-  .flow-step {
-    @apply flex items-center rounded-full border border-line px-2.5 py-0.5;
+  .case-body > .case-wide {
+    @apply sm:grid-cols-1 sm:gap-2;
   }
 
-  .flow-step:not(:last-child) {
-    @apply mr-6;
+  .case-body dt {
+    @apply text-xs leading-6 font-medium text-muted;
   }
 
-  .flow-step:not(:last-child)::after {
+  .case-body dd {
+    @apply m-0 text-[0.95rem] text-pretty;
+  }
+
+  .case-list {
+    @apply flex list-disc flex-col gap-1.5 pl-4 marker:text-cobalt;
+  }
+
+  .arch {
+    @apply flex flex-col gap-4 sm:flex-row sm:gap-6;
+  }
+
+  .arch-step {
+    @apply relative flex-1 rounded-md border border-line bg-raised px-3 py-2;
+  }
+
+  .arch-step:not(:last-child)::after {
     content: '';
-    @apply absolute left-full h-1.5 w-6;
-    top: calc(50% - 3px);
-    background:
-      radial-gradient(circle, var(--cobalt) 0 2px, transparent 2.5px) 0 50% / 6px 6px no-repeat,
-      linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat;
-    animation: flow-packet 2.4s linear infinite;
-  }
-
-  .flow-step:nth-child(2n)::after {
-    animation-delay: 0.8s;
-  }
-
-  .flow-step:nth-child(3n)::after {
-    animation-delay: 1.6s;
-  }
-
-  .flow-step {
-    position: relative;
-  }
-
-  /* Section: vertical pipeline with a packet travelling down the line. */
-  .pipeline {
-    @apply relative flex flex-col gap-10 pl-8;
-  }
-
-  .pipeline::before {
-    content: '';
-    @apply absolute top-2 bottom-2 left-[5px] w-px bg-line;
-  }
-
-  .pipeline::after {
-    content: '';
-    @apply absolute left-[3px] h-[5px] w-[5px] rounded-full bg-cobalt;
-    animation: pipeline-packet 6s linear infinite;
-  }
-
-  .pipeline-stage {
-    @apply relative;
-  }
-
-  .pipeline-node {
-    @apply absolute top-[0.45rem] -left-8 h-[11px] w-[11px] rounded-full border-2 border-cobalt bg-paper;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .flow-step::after,
-    .pipeline::after {
-      animation: none;
-    }
-
-    .pipeline::after {
-      display: none;
-    }
-  }
-}
-
-@keyframes flow-packet {
-  from {
-    background-position:
-      -6px 50%,
-      0 50%;
-  }
-  to {
-    background-position:
-      calc(100% + 6px) 50%,
-      0 50%;
-  }
-}
-
-@keyframes pipeline-packet {
-  0% {
-    top: 0.5rem;
-    opacity: 0;
-  }
-  5% {
-    opacity: 1;
-  }
-  95% {
-    opacity: 1;
-  }
-  100% {
-    top: calc(100% - 0.5rem);
-    opacity: 0;
+    @apply absolute top-full left-4 h-4 w-px bg-cobalt sm:top-1/2 sm:left-full sm:h-px sm:w-6;
   }
 }
 

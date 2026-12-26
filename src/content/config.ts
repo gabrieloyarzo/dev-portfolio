@@ -102,14 +102,23 @@ export const languages = defineCollection({
   }),
 });
 
-export const pipeline = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: 'src/content/pipeline' }),
+// Project case studies (MIT CAPD / NN/g structure): problem, data, architecture, quality, results.
+export const cases = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: 'src/content/cases' }),
   schema: z.object({
     order: z.number(),
-    stage: z.string(),
-    description: z.string(),
-    tools: z.array(z.string()),
-    inProgress: z.boolean().default(false),
+    featured: z.boolean().default(true),
+    title: z.string(),
+    context: z.string(),
+    period: z.string(),
+    summary: z.string(),
+    problem: z.string(),
+    data: z.string(),
+    architecture: z.array(z.object({ step: z.string(), detail: z.string() })),
+    quality: z.string(),
+    results: z.array(z.string()),
+    ongoing: z.array(z.string()).default([]),
+    stack: z.array(z.string()),
   }),
 });
 
@@ -120,5 +129,5 @@ export const collections = {
   education,
   skills,
   languages,
-  pipeline,
+  cases,
 };

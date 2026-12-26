@@ -6,8 +6,8 @@ One set of content files drives both the website and the PDF CV, so the two neve
 
 ## How it works
 
-- `src/content/` is the single source of truth: profile, experience, education, skills, languages and projects (Astro content collections, schemas in `src/content/config.ts`).
-- `src/pages/index.astro` renders the website. Only projects with `featured: true` are shown; the section is hidden when none are.
+- `src/content/` is the single source of truth: profile, experience, education, skills, languages, case studies and projects (Astro content collections, schemas in `src/content/config.ts`).
+- `src/pages/index.astro` renders the website. Projects shows case studies (`src/content/cases/`: problem, data, architecture, quality, results) and projects with `featured: true`; the section is hidden when there are none.
 - `src/pages/cv.astro` renders the CV page. Skill groups use `cvItems` when set, so the PDF shows a focused subset.
 - `scripts/generate-cv.mjs` prints `/cv` to `public/Gabriel_Oyarzo_CV.pdf` with Playwright.
 

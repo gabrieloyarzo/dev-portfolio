@@ -13,13 +13,15 @@ const projects = (await getCollection('projects'))
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 const education = (await getCollection('education')).sort((a, b) => b.data.order - a.data.order);
 const languages = (await getCollection('languages')).sort((a, b) => a.data.order - b.data.order);
-const stages = (await getCollection('pipeline')).sort((a, b) => a.data.order - b.data.order);
+const cases = (await getCollection('cases'))
+  .filter((c) => c.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+const hasProjects = cases.length + projects.length > 0;
 
 const NAV = [
   { id: 'sobre-mi', label: 'Sobre mí' },
-  { id: 'como-trabajo', label: 'Cómo trabajo' },
+  ...(hasProjects ? [{ id: 'proyectos', label: 'Proyectos' }] : []),
   { id: 'experiencia', label: 'Experiencia' },
-  ...(projects.length > 0 ? [{ id: 'proyectos', label: 'Proyectos' }] : []),
   { id: 'conocimientos', label: 'Conocimientos' },
 ];
 
@@ -46,9 +48,6 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
         <p class="mt-4 max-w-xs text-muted">
           Convierto datos dispersos en información confiable para decidir.
         </p>
-        <ol class="flow mt-6" aria-label="Etapas de mi trabajo">
-          {stages.map(({ data }) => <li class="flow-step">{data.stage}</li>)}
-        </ol>
 
         <nav class="mt-16 hidden lg:block" aria-label="Secciones">
           <ul class="flex flex-col gap-1">
@@ -140,36 +139,114 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
         }
       </section>
 
-      <section
-        id="como-trabajo"
-        class="mt-24 scroll-mt-16 sm:mt-32 lg:scroll-mt-24"
-        aria-label="Cómo trabajo"
-      >
-        <h2 class="sticky-title">Cómo trabajo</h2>
-        <p class="mb-8 text-muted">De la fuente a la decisión, en seis etapas.</p>
-        <ol class="pipeline">
-          {
-            stages.map(({ data }) => (
-              <li class="pipeline-stage">
-                <span class="pipeline-node" aria-hidden="true" />
-                <p class="flex items-baseline gap-3">
-                  <span class="font-mono text-xs text-muted tabular-nums">
-                    {String(data.order).padStart(2, '0')}
-                  </span>
-                  <span class="font-medium">{data.stage}</span>
-                  {data.inProgress && <span class="badge-progress">en curso</span>}
-                </p>
-                <p class="mt-2 text-[0.95rem] text-muted text-pretty">{data.description}</p>
-                <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Herramientas">
-                  {data.tools.map((t) => (
-                    <li class="pill">{t}</li>
+      {
+        hasProjects && (
+          <section
+            id="proyectos"
+            class="mt-24 scroll-mt-16 sm:mt-32 lg:scroll-mt-24"
+            aria-label="Proyectos"
+          >
+            <h2 class="sticky-title">Proyectos</h2>
+            <div class="flex flex-col gap-16">
+              {cases.map(({ data }) => (
+                <article class="case">
+                  <header>
+                    <p class="text-xs font-medium text-muted tabular-nums">
+                      {data.context} · {data.period}
+                    </p>
+                    <h3 class="mt-1 font-display text-2xl font-semibold tracking-tight">
+                      {data.title}
+                    </h3>
+                    <p class="mt-2 text-muted text-pretty">{data.summary}</p>
+                  </header>
+                  <dl class="case-body">
+                    <div>
+                      <dt>Problema</dt>
+                      <dd>{data.problem}</dd>
+                    </div>
+                    <div>
+                      <dt>Datos</dt>
+                      <dd>{data.data}</dd>
+                    </div>
+                    <div class="case-wide">
+                      <dt>Arquitectura</dt>
+                      <dd>
+                        <ol class="arch" aria-label="Flujo de datos">
+                          {data.architecture.map((a) => (
+                            <li class="arch-step">
+                              <span class="block text-sm font-medium">{a.step}</span>
+                              <span class="block text-xs text-muted">{a.detail}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Calidad</dt>
+                      <dd>{data.quality}</dd>
+                    </div>
+                    <div>
+                      <dt>Resultados</dt>
+                      <dd>
+                        <ul class="case-list">
+                          {data.results.map((r) => (
+                            <li>{r}</li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                    {data.ongoing.length > 0 && (
+                      <div>
+                        <dt>En curso</dt>
+                        <dd>
+                          <ul class="case-list">
+                            {data.ongoing.map((o) => (
+                              <li>{o}</li>
+                            ))}
+                          </ul>
+                        </dd>
+                      </div>
+                    )}
+                    <div>
+                      <dt>Stack</dt>
+                      <dd>
+                        <ul class="flex flex-wrap gap-1.5" aria-label="Tecnologías">
+                          {data.stack.map((t) => (
+                            <li class="pill">{t}</li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                  </dl>
+                </article>
+              ))}
+              {projects.length > 0 && (
+                <ul class="flex flex-col gap-12">
+                  {projects.map(({ data }) => (
+                    <li class="grid gap-4 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+                      <img
+                        src={data.imageUrl}
+                        alt={`Pantalla de ${data.title}`}
+                        loading="lazy"
+                        class="order-2 aspect-[16/10] w-full max-w-[200px] rounded border border-line object-cover object-top sm:order-1 sm:mt-1"
+                      />
+                      <div class="order-1 sm:order-2">
+                        <h3 class="font-medium">{data.title}</h3>
+                        <p class="mt-2 text-[0.95rem] text-muted text-pretty">{data.description}</p>
+                        <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tecnologías">
+                          {data.technologies.map((t) => (
+                            <li class="pill">{t}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </li>
                   ))}
                 </ul>
-              </li>
-            ))
-          }
-        </ol>
-      </section>
+              )}
+            </div>
+          </section>
+        )
+      }
 
       <section
         id="experiencia"
@@ -221,39 +298,6 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
           Ver currículum completo en PDF
         </a>
       </section>
-
-      {
-        projects.length > 0 && (
-          <section
-            id="proyectos"
-            class="mt-24 scroll-mt-16 sm:mt-32 lg:scroll-mt-24"
-            aria-label="Proyectos"
-          >
-            <h2 class="sticky-title">Proyectos</h2>
-            <ul class="flex flex-col gap-12">
-              {projects.map(({ data }) => (
-                <li class="grid gap-4 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
-                  <img
-                    src={data.imageUrl}
-                    alt={`Pantalla de ${data.title}`}
-                    loading="lazy"
-                    class="order-2 aspect-[16/10] w-full max-w-[200px] rounded border border-line object-cover object-top sm:order-1 sm:mt-1"
-                  />
-                  <div class="order-1 sm:order-2">
-                    <h3 class="font-medium">{data.title}</h3>
-                    <p class="mt-2 text-[0.95rem] text-muted text-pretty">{data.description}</p>
-                    <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tecnologías">
-                      {data.technologies.map((t) => (
-                        <li class="pill">{t}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
 
       <section
         id="conocimientos"

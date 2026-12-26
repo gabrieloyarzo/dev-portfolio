@@ -1,7 +1,0 @@
-{
-  "order": 6,
-  "stage": "Consumo",
-  "description": "15 reportes automáticos que reciben 21 personas, Power BI y la Cuenta Médica Electrónica con isapres.",
-  "tools": ["Power BI", "Correo", "Esenda"],
-  "inProgress": false
-}

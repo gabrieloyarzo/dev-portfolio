@@ -1,7 +1,0 @@
-{
-  "order": 3,
-  "stage": "Calidad",
-  "description": "Cada carga corre 2.969 pruebas, y el monitoreo nocturno avisa cuando algo se rompe.",
-  "tools": ["dbt tests", "Elementary", "Grafana"],
-  "inProgress": false
-}

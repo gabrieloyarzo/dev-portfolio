@@ -1,7 +1,0 @@
-{
-  "order": 4,
-  "stage": "Métricas",
-  "description": "Una capa semántica para que una cifra signifique lo mismo en todos los reportes.",
-  "tools": ["Cube"],
-  "inProgress": true
-}
