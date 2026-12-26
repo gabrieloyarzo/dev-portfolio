@@ -64,7 +64,7 @@
     },
     {
       "choice": "Servidor on-premise",
-      "why": "el punto de partida eran extracciones en un computador personal. Un servidor local formalizó la plataforma con bajo costo para la clínica y deja abierta una migración a la nube."
+      "why": "se partió de extracciones en un computador personal. Ir directo a la nube con un warehouse recién nacido sumaba riesgo de costos y configuración mientras el modelo aún cambiaba; un servidor local formalizó la plataforma con bajo costo y deja la nube como un paso posterior y reversible."
     },
     {
       "choice": "dlt, Airflow y dbt",
