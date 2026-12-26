@@ -1,5 +1,6 @@
 {
   "order": 1,
+  "featured": false,
   "imageUrl": "/projects/stock-box.webp",
   "role": "Fullstack",
   "title": "Stock Box",

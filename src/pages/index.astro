@@ -7,7 +7,9 @@ const [profile] = await getCollection('profile');
 const experiences = (await getCollection('experiences')).sort(
   (a, b) => b.data.order - a.data.order,
 );
-const projects = (await getCollection('projects')).sort((a, b) => b.data.order - a.data.order);
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => b.data.order - a.data.order);
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 const education = (await getCollection('education')).sort((a, b) => b.data.order - a.data.order);
 const languages = (await getCollection('languages')).sort((a, b) => a.data.order - b.data.order);
@@ -15,7 +17,7 @@ const languages = (await getCollection('languages')).sort((a, b) => a.data.order
 const NAV = [
   { id: 'sobre-mi', label: 'Sobre mí' },
   { id: 'experiencia', label: 'Experiencia' },
-  { id: 'proyectos', label: 'Proyectos' },
+  ...(projects.length > 0 ? [{ id: 'proyectos', label: 'Proyectos' }] : []),
   { id: 'conocimientos', label: 'Conocimientos' },
 ];
 
@@ -170,39 +172,38 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
         </a>
       </section>
 
-      <section
-        id="proyectos"
-        class="mt-24 scroll-mt-16 sm:mt-32 lg:scroll-mt-24"
-        aria-label="Proyectos"
-      >
-        <h2 class="sticky-title">Proyectos</h2>
-        <p class="mb-8 text-muted">
-          Sistemas de gestión que desarrollé antes de dedicarme a los datos.
-        </p>
-        <ul class="flex flex-col gap-12">
-          {
-            projects.map(({ data }) => (
-              <li class="grid gap-4 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
-                <img
-                  src={data.imageUrl}
-                  alt={`Pantalla de ${data.title}`}
-                  loading="lazy"
-                  class="order-2 aspect-[16/10] w-full max-w-[200px] rounded border border-line object-cover object-top sm:order-1 sm:mt-1"
-                />
-                <div class="order-1 sm:order-2">
-                  <h3 class="font-medium">{data.title}</h3>
-                  <p class="mt-2 text-[0.95rem] text-muted text-pretty">{data.description}</p>
-                  <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tecnologías">
-                    {data.technologies.map((t) => (
-                      <li class="pill">{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+      {
+        projects.length > 0 && (
+          <section
+            id="proyectos"
+            class="mt-24 scroll-mt-16 sm:mt-32 lg:scroll-mt-24"
+            aria-label="Proyectos"
+          >
+            <h2 class="sticky-title">Proyectos</h2>
+            <ul class="flex flex-col gap-12">
+              {projects.map(({ data }) => (
+                <li class="grid gap-4 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+                  <img
+                    src={data.imageUrl}
+                    alt={`Pantalla de ${data.title}`}
+                    loading="lazy"
+                    class="order-2 aspect-[16/10] w-full max-w-[200px] rounded border border-line object-cover object-top sm:order-1 sm:mt-1"
+                  />
+                  <div class="order-1 sm:order-2">
+                    <h3 class="font-medium">{data.title}</h3>
+                    <p class="mt-2 text-[0.95rem] text-muted text-pretty">{data.description}</p>
+                    <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tecnologías">
+                      {data.technologies.map((t) => (
+                        <li class="pill">{t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
 
       <section
         id="conocimientos"

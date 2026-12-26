@@ -1,5 +1,6 @@
 {
   "order": 2,
+  "featured": false,
   "imageUrl": "/projects/riego-sur.webp",
   "role": "Frontend",
   "title": "Entre Riegos del Sur SpA",

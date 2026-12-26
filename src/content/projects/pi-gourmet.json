@@ -1,5 +1,6 @@
 {
   "order": 3,
+  "featured": false,
   "imageUrl": "/projects/pi-gourmet.webp",
   "role": "Frontend",
   "title": "Pi Gourmet",

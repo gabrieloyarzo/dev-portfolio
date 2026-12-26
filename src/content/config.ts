@@ -6,6 +6,8 @@ export const projects = defineCollection({
   loader: glob({ pattern: '**/*.json', base: 'src/content/projects' }),
   schema: z.object({
     order: z.number(),
+    // Shown on the site only when relevant to the target role (ADR-0017 rule 16).
+    featured: z.boolean().default(true),
     imageUrl: z.string(),
     role: z.enum(['Frontend', 'Backend', 'Fullstack']),
     title: z.string(),
