@@ -37,6 +37,7 @@
   ],
   "ongoing": [
     "Capa semántica en Cube para unificar las métricas de negocio con las áreas.",
+    "Piloto de consultas en lenguaje natural sobre esa capa, mediante un conector MCP.",
     "Definiciones comunes y un responsable por área para cada métrica."
   ],
   "stack": [
