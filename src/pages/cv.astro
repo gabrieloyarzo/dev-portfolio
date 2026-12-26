@@ -13,8 +13,20 @@ const [profileEntries, experienceEntries, educationEntries, skillEntries, langua
 const profile = profileEntries[0].data;
 const experiences = experienceEntries.sort((a, b) => b.data.order - a.data.order);
 const education = educationEntries.sort((a, b) => b.data.order - a.data.order);
-const skillGroups = skillEntries.sort((a, b) => a.data.order - b.data.order);
+const skillGroups = skillEntries
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => ({ category: s.data.category, items: s.data.cvItems ?? s.data.items }))
+  .filter((s) => s.items.length > 0);
 const langs = languageEntries.sort((a, b) => a.data.order - b.data.order);
+const languageLine = langs
+  .map(({ data }) => {
+    const certs = (data.certifications ?? [])
+      .map((c) => (c.credential ? `${c.label}, N° ${c.credential}` : c.label))
+      .join('; ');
+    return `${data.name} ${data.level.toLowerCase()}${certs ? ` (${certs})` : ''}`;
+  })
+  .join('; ');
+const splitSentences = (s: string) => s.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚ])/);
 ---
 
 <!doctype html>
@@ -73,7 +85,11 @@ const langs = languageEntries.sort((a, b) => a.data.order - b.data.order);
                 </div>
                 <time>{exp.data.date}</time>
               </div>
-              <p>{exp.data.description}</p>
+              <ul class="entry-bullets">
+                {splitSentences(exp.data.description).map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
               {exp.data.technologies && exp.data.technologies.length > 0 && (
                 <p class="entry-tech">
                   <strong>Tecnologías:</strong> {exp.data.technologies.join(', ')}.
@@ -110,35 +126,16 @@ const langs = languageEntries.sort((a, b) => a.data.order - b.data.order);
           {
             skillGroups.map((skill) => (
               <div class="skill-row">
-                <dt>{skill.data.category}:</dt>
-                <dd>{skill.data.items.join(', ')}.</dd>
+                <dt>{skill.category}:</dt>
+                <dd>{skill.items.join(', ')}.</dd>
               </div>
             ))
           }
+          <div class="skill-row">
+            <dt>Idiomas:</dt>
+            <dd>{languageLine}.</dd>
+          </div>
         </dl>
-      </section>
-
-      <section>
-        <h2>Idiomas</h2>
-        <ul class="lang-list">
-          {
-            langs.map((lang) => (
-              <li>
-                <strong>{lang.data.name}:</strong> {lang.data.level}.
-                {lang.data.certifications && lang.data.certifications.length > 0 && (
-                  <ul class="cert-list">
-                    {lang.data.certifications.map((cert) => (
-                      <li>
-                        {cert.label}
-                        {cert.credential && ` — N° ${cert.credential}`}.
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))
-          }
-        </ul>
       </section>
     </main>
   </body>
@@ -325,6 +322,17 @@ const langs = languageEntries.sort((a, b) => a.data.order - b.data.order);
     margin-top: 0.25rem;
   }
 
+  .entry-bullets {
+    margin: 0.25rem 0 0 1.1rem;
+    font-size: 9.5pt;
+    color: #374151;
+    line-height: 1.45;
+  }
+
+  .entry-bullets li + li {
+    margin-top: 0.1rem;
+  }
+
   .entry-tech {
     font-size: 9pt;
     color: #4b5563;
@@ -375,23 +383,6 @@ const langs = languageEntries.sort((a, b) => a.data.order - b.data.order);
 
   .skill-row dd {
     color: #374151;
-  }
-
-  /* ─── Languages ──────────────────────────────────────── */
-  .lang-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    font-size: 9.5pt;
-  }
-
-  .cert-list {
-    list-style: disc;
-    margin-left: 1.5rem;
-    margin-top: 0.1rem;
-    font-size: 9pt;
-    color: #4b5563;
   }
 
   /* ─── Print ───────────────────────────────────────────── */

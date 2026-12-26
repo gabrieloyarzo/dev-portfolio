@@ -1,5 +1,6 @@
 {
   "order": 7,
   "category": "Herramientas de IA",
-  "items": ["Claude Code", "Claude API", "MCP", "pgvector (RAG)", "GitHub Copilot", "Codex"]
+  "items": ["Claude Code", "Claude API", "MCP", "pgvector (RAG)", "GitHub Copilot", "Codex"],
+  "cvItems": ["MCP", "Claude API", "pgvector (RAG)"]
 }

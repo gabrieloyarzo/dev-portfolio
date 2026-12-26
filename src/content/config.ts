@@ -77,6 +77,8 @@ export const skills = defineCollection({
     order: z.number(),
     category: z.string(),
     items: z.array(z.string()),
+    // Subset shown on the CV PDF; an empty array hides the group there.
+    cvItems: z.array(z.string()).optional(),
   }),
 });
 

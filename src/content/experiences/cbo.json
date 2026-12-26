@@ -1,18 +1,20 @@
 {
   "order": 5,
   "date": "Julio de 2026 a la fecha",
-  "title": "Ingeniero de Datos",
+  "title": "Ingeniero de Datos y Automatización",
   "company": "Clínica Alemana Osorno",
   "location": "Chile",
-  "description": "Diseño, implementación y operación del data warehouse institucional, que integra el ERP, los sistemas clínicos y servicios externos en una fuente única de datos para finanzas, gestión y áreas clínicas, con más de 250 millones de registros actualizados a diario. Ingesta automatizada en Python y modelado dimensional en dbt, con pruebas de calidad de datos en cada actualización. Capa semántica de métricas compartida por Power BI, reportes automáticos por correo y asistentes de IA con control de acceso por usuario. El warehouse sostiene el proceso de presupuesto y la analítica de gestión, y reemplazó consolidaciones manuales en Excel.",
+  "description": "Diseñé y construí el data warehouse institucional (arquitectura medallion, modelado dimensional): 12 fuentes internas y externas, entre ellas SAP ECC y el sistema clínico, y unos 262 millones de registros. Automaticé la carga diaria con Airflow, dlt y dbt (483 modelos, 2.969 pruebas de calidad), con datos listos antes de las 07:00, en reemplazo de extracciones manuales desde SAP y portales. Migré la plataforma a un servidor dedicado on-premise, con respaldos y monitoreo en Grafana. Definí 16 métricas de venta, episodios, pacientes y presupuesto en una capa semántica en Cube, base de Power BI, de los reportes y de un piloto de consultas en lenguaje natural vía MCP. Automaticé 15 reportes diarios y semanales que reciben 21 personas de finanzas, gestión y áreas clínicas. Modelé el estado de resultados de gestión, cuadrado con contabilidad en 33 meses, y el presupuesto de venta, cargado desde su archivo de origen y cuadrado al peso. Integré el ERP con Esenda para la Cuenta Médica Electrónica con isapres: unas 30 cuentas al mes, 33 aceptadas en noviembre de 2026.",
   "technologies": [
     "Python",
     "PostgreSQL",
+    "Airflow",
+    "dlt",
     "dbt",
-    "MetricFlow",
+    "Elementary",
+    "Cube",
     "Power BI",
-    "SAP ECC",
-    "MCP",
-    "GitHub Actions"
+    "Grafana",
+    "SAP ECC"
   ]
 }

@@ -1,5 +1,16 @@
 {
   "order": 5,
-  "category": "Análisis de Datos",
-  "items": ["dbt", "MetricFlow", "Elementary", "Power BI", "Python (polars)", "R", "KNIME"]
+  "category": "Ingeniería de Datos",
+  "items": [
+    "Airflow",
+    "dlt",
+    "dbt",
+    "Cube",
+    "Elementary",
+    "Power BI",
+    "Python (polars)",
+    "R",
+    "KNIME"
+  ],
+  "cvItems": ["Airflow", "dlt", "dbt", "Cube", "Elementary", "Power BI", "polars", "KNIME"]
 }
