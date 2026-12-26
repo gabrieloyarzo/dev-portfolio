@@ -13,9 +13,11 @@ const projects = (await getCollection('projects'))
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 const education = (await getCollection('education')).sort((a, b) => b.data.order - a.data.order);
 const languages = (await getCollection('languages')).sort((a, b) => a.data.order - b.data.order);
+const stages = (await getCollection('pipeline')).sort((a, b) => a.data.order - b.data.order);
 
 const NAV = [
   { id: 'sobre-mi', label: 'Sobre mí' },
+  { id: 'como-trabajo', label: 'Cómo trabajo' },
   { id: 'experiencia', label: 'Experiencia' },
   ...(projects.length > 0 ? [{ id: 'proyectos', label: 'Proyectos' }] : []),
   { id: 'conocimientos', label: 'Conocimientos' },
@@ -44,6 +46,9 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
         <p class="mt-4 max-w-xs text-muted">
           Convierto datos dispersos en información confiable para decidir.
         </p>
+        <ol class="flow mt-6" aria-label="Etapas de mi trabajo">
+          {stages.map(({ data }) => <li class="flow-step">{data.stage}</li>)}
+        </ol>
 
         <nav class="mt-16 hidden lg:block" aria-label="Secciones">
           <ul class="flex flex-col gap-1">
@@ -119,6 +124,51 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
             Informática por la Universidad de Los Lagos, titulado con distinción máxima.
           </p>
         </div>
+        {
+          profile.data.stats && (
+            <dl class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {profile.data.stats.map((s) => (
+                <div class="rounded-lg border border-line bg-raised px-4 py-3">
+                  <dt class="text-xs text-muted">{s.label}</dt>
+                  <dd class="font-display text-2xl font-semibold tracking-tight tabular-nums">
+                    {s.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+      </section>
+
+      <section
+        id="como-trabajo"
+        class="mt-24 scroll-mt-16 sm:mt-32 lg:scroll-mt-24"
+        aria-label="Cómo trabajo"
+      >
+        <h2 class="sticky-title">Cómo trabajo</h2>
+        <p class="mb-8 text-muted">De la fuente a la decisión, en seis etapas.</p>
+        <ol class="pipeline">
+          {
+            stages.map(({ data }) => (
+              <li class="pipeline-stage">
+                <span class="pipeline-node" aria-hidden="true" />
+                <p class="flex items-baseline gap-3">
+                  <span class="font-mono text-xs text-muted tabular-nums">
+                    {String(data.order).padStart(2, '0')}
+                  </span>
+                  <span class="font-medium">{data.stage}</span>
+                  {data.inProgress && <span class="badge-progress">en curso</span>}
+                </p>
+                <p class="mt-2 text-[0.95rem] text-muted text-pretty">{data.description}</p>
+                <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Herramientas">
+                  {data.tools.map((t) => (
+                    <li class="pill">{t}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
       </section>
 
       <section

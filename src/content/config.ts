@@ -55,6 +55,7 @@ export const profile = defineCollection({
     website: z.string(),
     phone: z.string(),
     summary: z.string(),
+    stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
   }),
 });
 
@@ -101,6 +102,17 @@ export const languages = defineCollection({
   }),
 });
 
+export const pipeline = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: 'src/content/pipeline' }),
+  schema: z.object({
+    order: z.number(),
+    stage: z.string(),
+    description: z.string(),
+    tools: z.array(z.string()),
+    inProgress: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   projects,
   experiences,
@@ -108,4 +120,5 @@ export const collections = {
   education,
   skills,
   languages,
+  pipeline,
 };

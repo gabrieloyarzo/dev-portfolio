@@ -1,0 +1,7 @@
+{
+  "order": 5,
+  "stage": "Gobernanza",
+  "description": "Definiciones comunes y un responsable por área para cada métrica.",
+  "tools": ["Diccionario de datos", "Control de accesos"],
+  "inProgress": true
+}

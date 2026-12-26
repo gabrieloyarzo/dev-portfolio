@@ -1,0 +1,7 @@
+{
+  "order": 1,
+  "stage": "Ingesta",
+  "description": "Extraigo a diario 12 fuentes internas y externas, entre ellas SAP ECC, el sistema clínico y portales de pagadores.",
+  "tools": ["Python", "dlt", "Airflow", "SFTP"],
+  "inProgress": false
+}
