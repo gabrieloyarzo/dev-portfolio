@@ -1,46 +1,33 @@
-# Astro Starter Kit: Basics
+# dev-portfolio
 
-```sh
-npm create astro@latest -- --template basics
+Personal website and CV of Gabriel Oyarzo, data engineer: [gabrieloyarzo.dev](https://gabrieloyarzo.dev).
+
+One set of content files drives both the website and the PDF CV, so the two never drift apart.
+
+## How it works
+
+- `src/content/` is the single source of truth: profile, experience, education, skills, languages and projects (Astro content collections, schemas in `src/content/config.ts`).
+- `src/pages/index.astro` renders the website. Only projects with `featured: true` are shown; the section is hidden when none are.
+- `src/pages/cv.astro` renders the CV page. Skill groups use `cvItems` when set, so the PDF shows a focused subset.
+- `scripts/generate-cv.mjs` prints `/cv` to `public/Gabriel_Oyarzo_CV.pdf` with Playwright.
+
+## Getting started
+
+Requires Node.js and npm.
+
+```bash
+npm ci
+npm run dev        # local site at http://localhost:4321
+npm run build      # production build into dist/
+npm run cv         # regenerate public/Gabriel_Oyarzo_CV.pdf
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+`npm run cv` needs a Playwright Chromium (`npx playwright install chromium`). Regenerate the PDF and commit it whenever content changes.
 
-## 🚀 Project Structure
+## Deployment
 
-Inside of your Astro project, you'll see the following folders and files:
+Built with the `@astrojs/cloudflare` adapter. Pushes to `main` are deployed to Cloudflare.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## Maintainer
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Gabriel Oyarzo · [contacto@gabrieloyarzo.com](mailto:contacto@gabrieloyarzo.com)
