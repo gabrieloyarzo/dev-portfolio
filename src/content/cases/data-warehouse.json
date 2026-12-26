@@ -32,8 +32,7 @@
   "quality": "483 modelos dbt con 2.969 pruebas en cada carga, monitoreo nocturno con Elementary y Grafana, y respaldos en un servidor dedicado on-premise.",
   "results": [
     "Datos listos antes de las 07:00, todos los días.",
-    "15 reportes automáticos que reciben 21 personas.",
-    "Integración con Esenda para la Cuenta Médica Electrónica: unas 30 cuentas al mes.",
+    "Base de los reportes automáticos y de Power BI.",
     "Extracciones manuales desde SAP y portales reemplazadas por pipelines."
   ],
   "ongoing": [

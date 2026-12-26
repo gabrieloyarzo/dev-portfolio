@@ -1,0 +1,40 @@
+{
+  "order": 2,
+  "featured": true,
+  "title": "Integración de la Cuenta Médica Electrónica",
+  "context": "Clínica Alemana Osorno",
+  "period": "2026 – hoy",
+  "summary": "Las cuentas médicas salen del ERP y llegan a la isapre en formato electrónico, sin armarlas a mano.",
+  "problem": "Las isapres reciben la Cuenta Médica Electrónica en un formato de intercambio definido, y los datos de cada cuenta viven en el ERP.",
+  "data": "Cuentas médicas registradas en SAP ECC, hoy para una isapre.",
+  "architecture": [
+    {
+      "step": "Fuente",
+      "detail": "Cuentas médicas en SAP ECC",
+      "icon": "fa-solid fa-server"
+    },
+    {
+      "step": "Transformación",
+      "detail": "Extracción y conversión al formato de intercambio",
+      "icon": "fa-solid fa-right-left"
+    },
+    {
+      "step": "Envío",
+      "detail": "Plataforma de intercambio (Esenda)",
+      "icon": "fa-solid fa-paper-plane"
+    },
+    {
+      "step": "Recepción",
+      "detail": "Isapre",
+      "icon": "fa-solid fa-building"
+    }
+  ],
+  "quality": "Cada envío queda registrado con su estado de aceptación.",
+  "results": [
+    "Primer envío electrónico en octubre de 2026.",
+    "Unas 30 cuentas al mes.",
+    "33 cuentas aceptadas en noviembre de 2026."
+  ],
+  "ongoing": [],
+  "stack": ["SAP ECC"]
+}

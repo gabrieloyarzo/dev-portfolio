@@ -1,0 +1,35 @@
+{
+  "order": 3,
+  "featured": true,
+  "title": "Reportería automática por correo",
+  "context": "Clínica Alemana Osorno",
+  "period": "2026 – hoy",
+  "summary": "Reportes diarios y semanales que llegan solos al correo de cada área, con datos del warehouse.",
+  "problem": "Los reportes recurrentes se preparaban a mano, y muchos ni siquiera existían porque nadie alcanzaba a armarlos.",
+  "data": "Modelos finales del data warehouse, actualizados cada mañana.",
+  "architecture": [
+    {
+      "step": "Datos",
+      "detail": "Modelos finales del warehouse",
+      "icon": "fa-solid fa-layer-group"
+    },
+    {
+      "step": "Generación",
+      "detail": "Reportes diarios y semanales",
+      "icon": "fa-solid fa-gears"
+    },
+    {
+      "step": "Envío",
+      "detail": "Correo a cada área",
+      "icon": "fa-solid fa-envelope"
+    }
+  ],
+  "quality": "Los reportes leen los mismos modelos del warehouse que pasan 2.969 pruebas en cada carga.",
+  "results": [
+    "15 reportes activos: 9 semanales y 6 diarios.",
+    "21 personas de finanzas, gestión y áreas clínicas los reciben.",
+    "Reemplazó la preparación manual de reportes recurrentes."
+  ],
+  "ongoing": [],
+  "stack": ["PostgreSQL", "dbt"]
+}
