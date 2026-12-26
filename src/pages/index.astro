@@ -33,13 +33,46 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
 ---
 
 <Layout>
+  <div class="spotlight" aria-hidden="true"></div>
   <div
-    class="mx-auto min-h-screen max-w-6xl px-6 sm:px-12 lg:flex lg:justify-between lg:gap-16 lg:px-20"
+    class="relative z-10 mx-auto min-h-screen max-w-6xl px-6 sm:px-12 lg:flex lg:justify-between lg:gap-16 lg:px-20"
   >
     <header
       class="pt-16 lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[44%] lg:flex-col lg:justify-between lg:py-24"
     >
-      <div>
+      <div class="relative">
+        <svg class="hero-graph" viewBox="0 0 260 160" aria-hidden="true">
+          <g stroke="var(--cobalt)" stroke-opacity="0.35" stroke-width="1.2" fill="none">
+            <path d="M30 40 L120 80 L230 30"></path>
+            <path d="M120 80 L210 130"></path>
+            <path d="M50 135 L120 80"></path>
+          </g>
+          <g fill="var(--paper)" stroke="var(--cobalt)" stroke-opacity="0.55" stroke-width="1.2">
+            <circle cx="30" cy="40" r="5"></circle>
+            <circle cx="120" cy="80" r="7"></circle>
+            <circle cx="230" cy="30" r="5"></circle>
+            <circle cx="210" cy="130" r="5"></circle>
+            <circle cx="50" cy="135" r="5"></circle>
+          </g>
+          <g fill="var(--cobalt)" class="hero-packets">
+            <circle r="3" opacity="0">
+              <animate attributeName="opacity" values="0;1;1;0" dur="1.8s" repeatCount="2"
+              ></animate>
+              <animateMotion dur="1.8s" repeatCount="2" path="M30 40 L120 80 L230 30"
+              ></animateMotion>
+            </circle>
+            <circle r="3" opacity="0">
+              <animate
+                attributeName="opacity"
+                values="0;1;1;0"
+                dur="1.8s"
+                begin="0.6s"
+                repeatCount="2"></animate>
+              <animateMotion dur="1.8s" begin="0.6s" repeatCount="2" path="M50 135 L120 80 L210 130"
+              ></animateMotion>
+            </circle>
+          </g>
+        </svg>
         <h1
           class="font-display text-[2.75rem] leading-[1] font-semibold tracking-[-0.03em] sm:text-6xl"
         >
@@ -55,8 +88,8 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
         {
           profile.data.stages && (
             <ol class="flow mt-6" aria-label="Etapas de mi trabajo">
-              {profile.data.stages.map((st) => (
-                <li class="flow-step">
+              {profile.data.stages.map((st, i) => (
+                <li class="flow-step" style={`--i: ${i}`}>
                   <Icon name={st.icon} class="text-[0.7rem] text-cobalt" />
                   {st.label}
                 </li>
@@ -138,7 +171,7 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
           profile.data.stats && (
             <dl class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {profile.data.stats.map((s) => (
-                <div class="rounded-lg border border-line bg-raised px-4 py-3">
+                <div class="stat-tile rounded-lg border border-line bg-raised px-4 py-3">
                   <dt class="text-xs text-muted">{s.label}</dt>
                   <dd
                     class="font-display text-2xl font-semibold tracking-tight tabular-nums"
@@ -163,7 +196,7 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
             <h2 class="sticky-title">Proyectos</h2>
             <div class="flex flex-col gap-16">
               {cases.map(({ data }) => (
-                <article class="case">
+                <article class="case reveal">
                   <header>
                     <p class="text-xs font-medium text-muted tabular-nums">
                       {data.context} · {data.period}
@@ -186,8 +219,8 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
                       <dt>Arquitectura</dt>
                       <dd>
                         <ol class="arch" aria-label="Flujo de datos">
-                          {data.architecture.map((a) => (
-                            <li class="arch-step">
+                          {data.architecture.map((a, i) => (
+                            <li class="arch-step" style={`--i: ${i}`}>
                               {a.icon && <Icon name={a.icon} class="mb-1 block text-cobalt" />}
                               <span class="block text-sm font-medium">{a.step}</span>
                               <span class="block text-xs text-muted">{a.detail}</span>
@@ -297,7 +330,7 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
 
       <section
         id="experiencia"
-        class="mt-24 scroll-mt-16 sm:mt-32 lg:scroll-mt-24"
+        class="reveal mt-24 scroll-mt-16 sm:mt-32 lg:scroll-mt-24"
         aria-label="Experiencia"
       >
         <h2 class="sticky-title">Experiencia</h2>
@@ -356,7 +389,7 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
 
       <section
         id="conocimientos"
-        class="mt-24 scroll-mt-16 sm:mt-32 lg:scroll-mt-24"
+        class="reveal mt-24 scroll-mt-16 sm:mt-32 lg:scroll-mt-24"
         aria-label="Conocimientos"
       >
         <h2 class="sticky-title">Conocimientos</h2>
@@ -465,6 +498,59 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
         { threshold: 0.6 },
       );
       counters.forEach((el) => io.observe(el));
+    }
+  </script>
+  <script>
+    // Motion layer: reveal on scroll, pipeline runs, cursor spotlight. Skipped under reduced motion.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const archs = document.querySelectorAll<HTMLElement>('.arch');
+    if (reduceMotion) {
+      document.querySelectorAll('.hero-packets').forEach((g) => g.remove());
+      archs.forEach((a) => a.classList.add('is-run'));
+    } else {
+      document.documentElement.classList.add('js-motion');
+      const reveal = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              reveal.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
+
+      const run = (el: HTMLElement) => {
+        el.classList.remove('is-run');
+        void el.offsetWidth;
+        el.classList.add('is-run');
+      };
+      const pipelines = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              run(e.target as HTMLElement);
+              pipelines.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.6 },
+      );
+      archs.forEach((a) => {
+        pipelines.observe(a);
+        a.addEventListener('pointerenter', () => run(a));
+      });
+
+      const spot = document.querySelector<HTMLElement>('.spotlight');
+      let frame = 0;
+      window.addEventListener('pointermove', (e) => {
+        if (!spot || frame) return;
+        frame = requestAnimationFrame(() => {
+          spot.style.setProperty('--x', `${e.clientX}px`);
+          spot.style.setProperty('--y', `${e.clientY}px`);
+          frame = 0;
+        });
+      });
     }
   </script>
 </Layout>

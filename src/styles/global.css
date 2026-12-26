@@ -135,34 +135,24 @@
     @apply mr-6;
   }
 
+  /* Finite loops only: everything stops within 5 s (WCAG 2.2.2). */
   .flow-step:not(:last-child)::after,
   .arch-step:not(:last-child)::before {
     content: '';
-    @apply absolute h-1.5 w-1.5 rounded-full bg-cobalt;
-    animation: data-hop 2s linear infinite;
+    @apply absolute h-1.5 w-1.5 rounded-full bg-cobalt opacity-0;
   }
 
   .flow-step:not(:last-child)::after {
     left: 100%;
     top: calc(50% - 3px);
+    animation: data-hop 1.6s linear 2;
+    animation-delay: calc(var(--i, 0) * 0.4s);
   }
 
   .flow-step:not(:last-child)::before {
     content: '';
     @apply absolute left-full h-px w-6 bg-line;
     top: 50%;
-  }
-
-  .flow-step:nth-child(2)::after {
-    animation-delay: 0.5s;
-  }
-
-  .flow-step:nth-child(3)::after {
-    animation-delay: 1s;
-  }
-
-  .flow-step:nth-child(4)::after {
-    animation-delay: 1.5s;
   }
 
   /* Case study: labelled rows and a left-to-right architecture flow. */
@@ -195,33 +185,103 @@
   }
 
   .arch-step {
-    @apply relative flex-1 rounded-md border border-line bg-raised px-3 py-2;
+    @apply relative flex-1 rounded-md border border-line bg-raised px-3 py-2 transition-[border-color,transform] duration-150;
+    transition-delay: 0s;
   }
 
   .arch-step:not(:last-child)::after {
     content: '';
-    @apply absolute top-full left-4 h-4 w-px bg-cobalt sm:top-1/2 sm:left-full sm:h-px sm:w-6;
+    @apply absolute top-full left-4 h-4 w-px bg-line transition-colors duration-200 sm:top-1/2 sm:left-full sm:h-px sm:w-6;
   }
 
-  /* Travelling data point: down the connector on mobile, across it from sm up. */
-  .arch-step:not(:last-child)::before {
+  /* Pipeline run: steps light up in order and a data point hops to the next one. */
+  .arch.is-run .arch-step {
+    @apply border-cobalt;
+    transition-delay: calc(var(--i, 0) * 0.45s);
+  }
+
+  .arch.is-run .arch-step:not(:last-child)::after {
+    @apply bg-cobalt;
+    transition-delay: calc(var(--i, 0) * 0.45s + 0.2s);
+  }
+
+  .arch.is-run .arch-step:not(:last-child)::before {
     left: calc(1rem - 2.5px);
     top: 100%;
-    animation-name: data-drop;
+    animation: data-drop 0.45s linear forwards;
+    animation-delay: calc(var(--i, 0) * 0.45s);
   }
 
   @media (min-width: 40rem) {
-    .arch-step:not(:last-child)::before {
+    .arch.is-run .arch-step:not(:last-child)::before {
       left: 100%;
       top: calc(50% - 3px);
       animation-name: data-hop;
     }
   }
 
+  /* Hover lift for tiles and steps. */
+  .stat-tile {
+    @apply transition-[border-color,transform] duration-150;
+  }
+
+  .stat-tile:hover,
+  .arch-step:hover {
+    @apply -translate-y-0.5 border-cobalt;
+    transition-delay: 0s;
+  }
+
+  /* Decorative data graph behind the header. */
+  .hero-graph {
+    @apply pointer-events-none absolute -top-8 -right-4 -z-10 h-44 w-72;
+  }
+
+  /* Cursor spotlight, only for fine pointers. */
+  .spotlight {
+    @apply pointer-events-none fixed inset-0 z-0 hidden;
+    background: radial-gradient(
+      600px at var(--x, 50%) var(--y, 30%),
+      color-mix(in srgb, var(--cobalt) 9%, transparent),
+      transparent 80%
+    );
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .spotlight {
+      @apply block;
+    }
+  }
+
+  /* Sections fade in once; only when JS runs and motion is allowed. */
+  .js-motion .reveal {
+    transition:
+      opacity 0.35s ease-out,
+      transform 0.35s ease-out;
+  }
+
+  .js-motion .reveal:not(.is-visible) {
+    @apply translate-y-2 opacity-0;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .flow-step::after,
     .arch-step::before {
-      animation: none;
+      animation: none !important;
+      display: none;
+    }
+
+    .arch-step,
+    .arch-step::after,
+    .stat-tile {
+      transition: none !important;
+    }
+
+    .stat-tile:hover,
+    .arch-step:hover {
+      transform: none;
+    }
+
+    .spotlight {
       display: none;
     }
   }
