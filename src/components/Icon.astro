@@ -1,0 +1,29 @@
+---
+// Inline Font Awesome icon rendered at build time, so no icon font or CSS ships to the browser.
+import { fas } from '@fortawesome/free-solid-svg-icons';
+import { fab } from '@fortawesome/free-brands-svg-icons';
+import type { IconDefinition } from '@fortawesome/fontawesome-common-types';
+
+interface Props {
+  // Font Awesome class pair, e.g. "fa-solid fa-server" or "fa-brands fa-github".
+  name: string;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const [style, glyph] = name.split(' ');
+const pack = style === 'fa-brands' ? fab : fas;
+const iconName = glyph.replace(/^fa-/, '');
+const icon = Object.values(pack).find((i: IconDefinition) => i.iconName === iconName);
+if (!icon) throw new Error(`Unknown icon: ${name}`);
+const [width, height, , , path] = icon.icon;
+---
+
+<svg
+  class:list={['inline-block h-[1em] w-auto fill-current align-[-0.125em]', className]}
+  viewBox={`0 0 ${width} ${height}`}
+  aria-hidden="true"
+  focusable="false"
+>
+  {(Array.isArray(path) ? path : [path]).map((d) => <path d={d} />)}
+</svg>

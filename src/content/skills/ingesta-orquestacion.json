@@ -1,0 +1,6 @@
+{
+  "order": 1,
+  "featured": true,
+  "category": "Ingesta y orquestación",
+  "items": ["dlt", "Airflow"]
+}

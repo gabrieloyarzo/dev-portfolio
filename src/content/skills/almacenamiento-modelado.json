@@ -1,0 +1,6 @@
+{
+  "order": 2,
+  "featured": true,
+  "category": "Almacenamiento y modelado",
+  "items": ["PostgreSQL", "dbt", "modelado dimensional", "arquitectura medallion"]
+}

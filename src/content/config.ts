@@ -82,8 +82,9 @@ export const skills = defineCollection({
     order: z.number(),
     category: z.string(),
     items: z.array(z.string()),
-    // Subset shown on the CV PDF; an empty array hides the group there.
-    cvItems: z.array(z.string()).optional(),
+    // Featured groups appear on the site, CV and GitHub profile (ADR-0017 rule 18);
+    // unfeatured groups stay as the master record.
+    featured: z.boolean().default(true),
   }),
 });
 

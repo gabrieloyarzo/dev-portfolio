@@ -1,5 +1,6 @@
 {
-  "order": 5,
+  "order": 105,
+  "featured": false,
   "category": "Ingeniería de Datos",
   "items": [
     "Airflow",
@@ -11,6 +12,5 @@
     "Python (polars)",
     "R",
     "KNIME"
-  ],
-  "cvItems": ["Airflow", "dlt", "dbt", "Cube", "Elementary", "Power BI", "polars", "KNIME"]
+  ]
 }

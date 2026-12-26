@@ -19,12 +19,12 @@
       "icon": "fa-solid fa-right-left"
     },
     {
-      "step": "Capas",
-      "detail": "bronze, silver y gold en dbt",
+      "step": "Almacenamiento y modelado",
+      "detail": "PostgreSQL y dbt, en capas bronze, silver y gold",
       "icon": "fa-solid fa-layer-group"
     },
     {
-      "step": "Consumo",
+      "step": "Entrega",
       "detail": "Power BI y reportes por correo",
       "icon": "fa-solid fa-chart-column"
     }

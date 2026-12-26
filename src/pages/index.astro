@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { SOCIALS_URL } from '../assets/socials';
+import Icon from '../components/Icon.astro';
 
 const [profile] = await getCollection('profile');
 const experiences = (await getCollection('experiences')).sort(
@@ -10,7 +11,9 @@ const experiences = (await getCollection('experiences')).sort(
 const projects = (await getCollection('projects'))
   .filter((p) => p.data.featured)
   .sort((a, b) => b.data.order - a.data.order);
-const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+const skills = (await getCollection('skills'))
+  .filter((s) => s.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
 const education = (await getCollection('education')).sort((a, b) => b.data.order - a.data.order);
 const languages = (await getCollection('languages')).sort((a, b) => a.data.order - b.data.order);
 const cases = (await getCollection('cases'))
@@ -46,14 +49,15 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
           {profile.data.title}
         </p>
         <p class="mt-4 max-w-xs text-muted">
-          Convierto datos dispersos en información confiable para decidir.
+          Construyo y opero el data warehouse de una clínica: de SAP y el sistema clínico a los
+          reportes de cada mañana.
         </p>
         {
           profile.data.stages && (
             <ol class="flow mt-6" aria-label="Etapas de mi trabajo">
               {profile.data.stages.map((st) => (
                 <li class="flow-step">
-                  <i class={`${st.icon} text-[0.7rem] text-cobalt`} aria-hidden="true" />
+                  <Icon name={st.icon} class="text-[0.7rem] text-cobalt" />
                   {st.label}
                 </li>
               ))}
@@ -61,7 +65,7 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
           )
         }
 
-        <nav class="mt-16 hidden lg:block" aria-label="Secciones">
+        <nav class="mt-12 hidden lg:block" aria-label="Secciones">
           <ul class="flex flex-col gap-1">
             {
               NAV.map((s) => (
@@ -91,7 +95,7 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
           class="text-muted hover:text-ink"
           aria-label="GitHub"
         >
-          <i class="fa-brands fa-github text-2xl" aria-hidden="true"></i>
+          <Icon name="fa-brands fa-github" class="text-2xl" />
         </a>
         <a
           href={SOCIALS_URL.linkedIn}
@@ -100,17 +104,17 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
           class="text-muted hover:text-ink"
           aria-label="LinkedIn"
         >
-          <i class="fa-brands fa-linkedin text-2xl" aria-hidden="true"></i>
+          <Icon name="fa-brands fa-linkedin" class="text-2xl" />
         </a>
         <a
           href={SOCIALS_URL.mail}
           class="text-muted hover:text-ink"
           aria-label={`Correo a ${email}`}
         >
-          <i class="fa-solid fa-envelope text-2xl" aria-hidden="true"></i>
+          <Icon name="fa-solid fa-envelope" class="text-2xl" />
         </a>
         <a href="/Gabriel_Oyarzo_CV.pdf" download class="btn btn-quiet ml-1">
-          <i class="fa-solid fa-arrow-down text-xs" aria-hidden="true"></i> Descargar CV
+          <Icon name="fa-solid fa-arrow-down" class="text-xs" /> Descargar CV
         </a>
       </div>
     </header>
@@ -189,9 +193,7 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
                         <ol class="arch" aria-label="Flujo de datos">
                           {data.architecture.map((a) => (
                             <li class="arch-step">
-                              {a.icon && (
-                                <i class={`${a.icon} mb-1 text-cobalt`} aria-hidden="true" />
-                              )}
+                              {a.icon && <Icon name={a.icon} class="mb-1 block text-cobalt" />}
                               <span class="block text-sm font-medium">{a.step}</span>
                               <span class="block text-xs text-muted">{a.detail}</span>
                             </li>

@@ -38,12 +38,8 @@
       "icon": "fa-solid fa-circle-check"
     },
     {
-      "label": "Métricas",
-      "icon": "fa-solid fa-chart-line"
-    },
-    {
-      "label": "Gobernanza",
-      "icon": "fa-solid fa-shield-halved"
+      "label": "Entrega",
+      "icon": "fa-solid fa-chart-column"
     }
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "order": 3,
+  "featured": true,
+  "category": "Calidad y monitoreo",
+  "items": ["pruebas en dbt", "Elementary", "Grafana"]
+}
