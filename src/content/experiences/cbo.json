@@ -16,5 +16,6 @@
     "Power BI",
     "Grafana",
     "SAP ECC"
-  ]
+  ],
+  "condensed": true
 }

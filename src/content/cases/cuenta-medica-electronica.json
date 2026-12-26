@@ -36,5 +36,9 @@
     "33 cuentas aceptadas en noviembre de 2026."
   ],
   "ongoing": [],
-  "stack": ["SAP ECC"]
+  "stack": ["SAP ECC"],
+  "limitations": [
+    "Por ahora cubre una sola isapre.",
+    "El tiempo de preparación anterior no se midió, así que no hay comparación de antes y después."
+  ]
 }

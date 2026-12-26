@@ -31,5 +31,6 @@
     "Reemplazó la preparación manual de reportes recurrentes."
   ],
   "ongoing": [],
-  "stack": ["PostgreSQL", "dbt"]
+  "stack": ["PostgreSQL", "dbt"],
+  "limitations": ["Se sabe a quién llega cada reporte, no cuánto se lee."]
 }

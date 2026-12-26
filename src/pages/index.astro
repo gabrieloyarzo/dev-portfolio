@@ -124,19 +124,14 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
         <h2 class="sticky-title">Sobre mí</h2>
         <div class="flex flex-col gap-4 text-muted">
           <p>
-            Soy <span class="text-ink">ingeniero de datos</span> en Clínica Alemana Osorno. Diseñé desde
-            cero y opero su data warehouse institucional: integra el ERP, los sistemas clínicos y servicios
-            externos en una sola fuente de datos que usan finanzas, gestión y las áreas clínicas.
+            Soy <span class="text-ink">ingeniero de datos</span> en Clínica Alemana Osorno. Diseñé y
+            opero su data warehouse institucional, que reúne el ERP, el sistema clínico y fuentes externas
+            para finanzas, gestión y áreas clínicas.
           </p>
           <p>
-            Mi trabajo va de punta a punta: pipelines orquestados con Airflow, dlt y dbt, modelado
-            dimensional y reportería en Power BI y por correo. Ahora estoy construyendo con las
-            áreas una capa de métricas común. Me importa que una cifra signifique lo mismo en todos
-            lados y que se pueda explicar de dónde sale.
-          </p>
-          <p>
-            Antes de los datos desarrollé aplicaciones web full-stack. Soy Ingeniero Civil en
-            Informática por la Universidad de Los Lagos.
+            Me importa que una cifra signifique lo mismo en todos lados y que se pueda explicar de
+            dónde sale. Antes de los datos desarrollé aplicaciones web full-stack. Soy Ingeniero
+            Civil en Informática por la Universidad de Los Lagos.
           </p>
         </div>
         {
@@ -227,6 +222,32 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
                         </dd>
                       </div>
                     )}
+                    {data.decisions.length > 0 && (
+                      <div>
+                        <dt>Decisiones</dt>
+                        <dd>
+                          <ul class="case-list">
+                            {data.decisions.map((d) => (
+                              <li>
+                                <span class="font-medium">{d.choice}:</span> {d.why}
+                              </li>
+                            ))}
+                          </ul>
+                        </dd>
+                      </div>
+                    )}
+                    {data.limitations.length > 0 && (
+                      <div>
+                        <dt>Limitaciones</dt>
+                        <dd>
+                          <ul class="case-list">
+                            {data.limitations.map((l) => (
+                              <li>{l}</li>
+                            ))}
+                          </ul>
+                        </dd>
+                      </div>
+                    )}
                     <div>
                       <dt>Stack</dt>
                       <dd>
@@ -288,14 +309,22 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
                     <p class="text-[0.95rem] text-muted">{data.company}</p>
                     {data.subtitle && <p class="text-sm text-muted">{data.subtitle}</p>}
                     <p class="mt-3 text-[0.95rem] text-muted text-pretty">{lead}</p>
-                    {rest.length > 0 && (
-                      <ul class="mt-3 flex flex-col gap-2 text-[0.95rem] text-muted text-pretty">
-                        {rest.map((s) => (
-                          <li class="relative pl-4 before:absolute before:top-[0.68em] before:left-0 before:h-1 before:w-1 before:rounded-full before:bg-cobalt">
-                            {s}
-                          </li>
-                        ))}
-                      </ul>
+                    {data.condensed ? (
+                      <p class="mt-3 text-sm">
+                        <a href="#proyectos" class="link">
+                          Detalle en los casos de Proyectos
+                        </a>
+                      </p>
+                    ) : (
+                      rest.length > 0 && (
+                        <ul class="mt-3 flex flex-col gap-2 text-[0.95rem] text-muted text-pretty">
+                          {rest.map((s) => (
+                            <li class="relative pl-4 before:absolute before:top-[0.68em] before:left-0 before:h-1 before:w-1 before:rounded-full before:bg-cobalt">
+                              {s}
+                            </li>
+                          ))}
+                        </ul>
+                      )
                     )}
                     {data.technologies && (
                       <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tecnologías">

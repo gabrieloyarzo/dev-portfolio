@@ -42,6 +42,8 @@ export const experiences = defineCollection({
     description: z.string(),
     subtitle: z.string().optional(),
     technologies: z.array(z.string()).optional(),
+    // On the site, show only the lead sentence and point to the case studies; the CV keeps all bullets.
+    condensed: z.boolean().default(false),
   }),
 });
 
@@ -123,6 +125,9 @@ export const cases = defineCollection({
     quality: z.string(),
     results: z.array(z.string()),
     ongoing: z.array(z.string()).default([]),
+    // Architecture decisions with their reason, and known limits (MIT CAPD, NN/g).
+    decisions: z.array(z.object({ choice: z.string(), why: z.string() })).default([]),
+    limitations: z.array(z.string()).default([]),
     stack: z.array(z.string()),
   }),
 });

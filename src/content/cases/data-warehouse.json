@@ -51,5 +51,9 @@
     "Power BI",
     "Grafana",
     "SAP ECC"
+  ],
+  "limitations": [
+    "Corre en un solo servidor on-premise; no hay entorno en la nube.",
+    "Las métricas todavía no tienen aprobación formal de las áreas."
   ]
 }
