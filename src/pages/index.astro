@@ -196,32 +196,6 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
                         </ol>
                       </dd>
                     </div>
-                    <div>
-                      <dt>Calidad</dt>
-                      <dd>{data.quality}</dd>
-                    </div>
-                    <div>
-                      <dt>Resultados</dt>
-                      <dd>
-                        <ul class="case-list">
-                          {data.results.map((r) => (
-                            <li>{r}</li>
-                          ))}
-                        </ul>
-                      </dd>
-                    </div>
-                    {data.ongoing.length > 0 && (
-                      <div>
-                        <dt>En curso</dt>
-                        <dd>
-                          <ul class="case-list">
-                            {data.ongoing.map((o) => (
-                              <li>{o}</li>
-                            ))}
-                          </ul>
-                        </dd>
-                      </div>
-                    )}
                     {data.decisions.length > 0 && (
                       <div>
                         <dt>Decisiones</dt>
@@ -236,6 +210,26 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
                         </dd>
                       </div>
                     )}
+                    {data.security && (
+                      <div>
+                        <dt>Seguridad</dt>
+                        <dd>{data.security}</dd>
+                      </div>
+                    )}
+                    <div>
+                      <dt>Calidad</dt>
+                      <dd>{data.quality}</dd>
+                    </div>
+                    <div>
+                      <dt>Resultados</dt>
+                      <dd>
+                        <ul class="case-list">
+                          {data.results.map((r) => (
+                            <li>{r}</li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
                     {data.limitations.length > 0 && (
                       <div>
                         <dt>Limitaciones</dt>
@@ -243,6 +237,18 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
                           <ul class="case-list">
                             {data.limitations.map((l) => (
                               <li>{l}</li>
+                            ))}
+                          </ul>
+                        </dd>
+                      </div>
+                    )}
+                    {data.ongoing.length > 0 && (
+                      <div>
+                        <dt>En curso</dt>
+                        <dd>
+                          <ul class="case-list">
+                            {data.ongoing.map((o) => (
+                              <li>{o}</li>
                             ))}
                           </ul>
                         </dd>

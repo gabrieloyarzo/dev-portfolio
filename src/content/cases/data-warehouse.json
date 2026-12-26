@@ -10,7 +10,7 @@
   "architecture": [
     {
       "step": "Fuentes",
-      "detail": "SAP ECC, sistema clínico, pagadores",
+      "detail": "SAP ECC por SFTP, sistema clínico, pagadores",
       "icon": "fa-solid fa-server"
     },
     {
@@ -38,7 +38,8 @@
   "ongoing": [
     "Capa semántica en Cube para unificar las métricas de negocio con las áreas.",
     "Piloto de consultas en lenguaje natural sobre esa capa, mediante un conector MCP.",
-    "Definiciones comunes y un responsable por área para cada métrica."
+    "Definiciones comunes y un responsable por área para cada métrica.",
+    "Evaluación de RFC en lugar de SFTP para la extracción desde SAP, con reintentos ante fallas e integridad del dato."
   ],
   "stack": [
     "Python",
@@ -55,5 +56,24 @@
   "limitations": [
     "Corre en un solo servidor on-premise; no hay entorno en la nube.",
     "Las métricas todavía no tienen aprobación formal de las áreas."
-  ]
+  ],
+  "decisions": [
+    {
+      "choice": "PostgreSQL",
+      "why": "el volumen de la clínica, unos 262 millones de registros, cabe en una base relacional; no justificaba un motor distribuido."
+    },
+    {
+      "choice": "Servidor on-premise",
+      "why": "el punto de partida eran extracciones en un computador personal. Un servidor local formalizó la plataforma con bajo costo para la clínica y deja abierta una migración a la nube."
+    },
+    {
+      "choice": "dlt, Airflow y dbt",
+      "why": "herramientas estándar del mercado, para no construir soluciones caseras ni reinventar lo que ya existe."
+    },
+    {
+      "choice": "SFTP desde SAP",
+      "why": "se reutilizó el canal de SAP PI que ya existía para la extracción, en vez de abrir uno nuevo."
+    }
+  ],
+  "security": "Roles por dominio de negocio, contraseñas guardadas en un vault y servidor dentro de la red local de la clínica."
 }

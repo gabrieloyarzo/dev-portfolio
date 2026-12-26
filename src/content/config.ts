@@ -128,6 +128,7 @@ export const cases = defineCollection({
     // Architecture decisions with their reason, and known limits (MIT CAPD, NN/g).
     decisions: z.array(z.object({ choice: z.string(), why: z.string() })).default([]),
     limitations: z.array(z.string()).default([]),
+    security: z.string().optional(),
     stack: z.array(z.string()),
   }),
 });
