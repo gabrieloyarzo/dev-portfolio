@@ -221,11 +221,6 @@
   }
 
   /* Hover lift for tiles and steps. */
-  .stat-tile {
-    @apply transition-[border-color,transform] duration-150;
-  }
-
-  .stat-tile:hover,
   .arch-step:hover {
     @apply -translate-y-0.5 border-cobalt;
     transition-delay: 0s;
@@ -271,12 +266,10 @@
     }
 
     .arch-step,
-    .arch-step::after,
-    .stat-tile {
+    .arch-step::after {
       transition: none !important;
     }
 
-    .stat-tile:hover,
     .arch-step:hover {
       transform: none;
     }

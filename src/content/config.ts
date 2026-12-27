@@ -57,7 +57,6 @@ export const profile = defineCollection({
     website: z.string(),
     phone: z.string(),
     summary: z.string(),
-    stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
     // Work stages shown as the header strip; icon is a Font Awesome class.
     stages: z.array(z.object({ label: z.string(), icon: z.string() })).optional(),
   }),
