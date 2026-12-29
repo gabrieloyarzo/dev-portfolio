@@ -5,7 +5,7 @@
   "email": "contacto@gabrieloyarzo.com",
   "website": "gabrieloyarzo.com",
   "phone": "+56 9 5311 6464",
-  "summary": "Ingeniero de datos en salud. Diseñé y opero el data warehouse de Clínica Alemana Osorno: 12 fuentes integradas, carga diaria con Airflow, dlt y dbt, y reportería en Power BI y por correo. Ingeniero Civil en Informática, Universidad de Los Lagos.",
+  "summary": "Ingeniero de datos en salud. Diseñé y opero el data warehouse de Clínica Alemana Osorno: 10 fuentes integradas, carga diaria con Airflow, dlt y dbt, y reportería en Power BI y por correo. Ingeniero Civil en Informática, Universidad de Los Lagos.",
   "stages": [
     {
       "label": "Ingesta",

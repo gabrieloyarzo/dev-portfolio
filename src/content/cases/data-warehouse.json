@@ -5,12 +5,12 @@
   "context": "Clínica Alemana Osorno",
   "period": "2026 – hoy",
   "summary": "Una sola fuente de datos para finanzas, gestión y áreas clínicas, construida y operada de punta a punta.",
-  "problem": "Los datos estaban repartidos entre el ERP, sistemas internos de la clínica y portales externos. Cada reporte dependía de extracciones manuales y consolidaciones en Excel.",
-  "data": "12 fuentes internas y externas: SAP ECC, los sistemas de agenda, urgencia, honorarios y presupuestos, un sistema heredado y portales de pagadores, con unos 262 millones de registros y carga diaria.",
+  "problem": "Los datos estaban repartidos entre el ERP, sistemas internos de la clínica y servicios externos. Cada reporte dependía de extracciones manuales y consolidaciones en Excel.",
+  "data": "10 fuentes internas y externas: SAP ECC, los sistemas de agenda, urgencia, honorarios y presupuestos, un sistema heredado y servicios externos, con unos 262 millones de registros y carga diaria.",
   "architecture": [
     {
       "step": "Fuentes",
-      "detail": "SAP ECC por SFTP, sistemas internos, portales de pagadores",
+      "detail": "SAP ECC por SFTP, sistemas internos, servicios externos",
       "icon": "fa-solid fa-server"
     },
     {
@@ -55,8 +55,7 @@
   ],
   "limitations": [
     "Corre en un solo servidor on-premise; no hay entorno en la nube.",
-    "Las métricas todavía no tienen aprobación formal de las áreas.",
-    "Los portales de pagadores no ofrecen API; se extraen con automatización de navegador (Playwright), que falla con frecuencia y es la fuente menos confiable."
+    "Las métricas todavía no tienen aprobación formal de las áreas."
   ],
   "decisions": [
     {
