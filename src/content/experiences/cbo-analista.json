@@ -4,6 +4,6 @@
   "title": "Analista de Inteligencia y Negocios",
   "company": "Clínica Alemana Osorno",
   "location": "Chile",
-  "description": "Analicé saldos, antigüedad de deuda y gestión con aseguradoras en el proceso de cobranza. Automaticé la reportería de cobranza que antes se preparaba a mano. Desarrollé una aplicación web de gestión de cobranza con Next.js y Spring Boot.",
-  "technologies": ["R", "SQL", "PostgreSQL", "SAP ECC", "Next.js", "Spring Boot"]
+  "description": "Analicé saldos, antigüedad de deuda y gestión con aseguradoras en el proceso de cobranza. Automaticé la reportería de cobranza que antes se preparaba a mano.",
+  "technologies": ["R", "SQL", "PostgreSQL", "SAP ECC"]
 }
