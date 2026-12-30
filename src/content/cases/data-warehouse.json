@@ -6,11 +6,11 @@
   "period": "2026 – hoy",
   "summary": "Una sola fuente de datos para finanzas, gestión y áreas clínicas, construida y operada de punta a punta.",
   "problem": "Los datos estaban repartidos entre el ERP, sistemas internos de la clínica y servicios externos. Cada reporte dependía de extracciones manuales y consolidaciones en Excel.",
-  "data": "10 fuentes internas y externas: SAP ECC, los sistemas de agenda, urgencia, honorarios y presupuestos, un sistema heredado y servicios externos, con unos 262 millones de registros y carga diaria.",
+  "data": "Fuentes internas y externas: SAP ECC, los sistemas de agenda, urgencia, honorarios y presupuestos, un sistema heredado, planillas operativas de las áreas en SharePoint y servicios externos, con unos 262 millones de registros y carga diaria.",
   "architecture": [
     {
       "step": "Fuentes",
-      "detail": "SAP ECC por SFTP, sistemas internos, servicios externos",
+      "detail": "SAP ECC por SFTP, sistemas internos, planillas en SharePoint, servicios externos",
       "icon": "fa-solid fa-server"
     },
     {
