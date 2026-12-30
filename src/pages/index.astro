@@ -439,14 +439,33 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
     const links = document.querySelectorAll<HTMLAnchorElement>('[data-nav]');
     const setActive = (id: string) =>
       links.forEach((l) => l.classList.toggle('is-active', l.dataset.nav === id));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+    // Active section = the last one whose top has passed 40% of the viewport; first at the very
+    // top, last at the very bottom, so short sections still get marked.
+    const sections = [...document.querySelectorAll<HTMLElement>('main section[id]')];
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      if (!sections.length) return;
+      const line = window.innerHeight * 0.4;
+      const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
+      let current = sections[0].id;
+      if (atBottom) current = sections[sections.length - 1].id;
+      else if (window.scrollY > 2)
+        for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s.id;
+      setActive(current);
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
       },
-      { rootMargin: '-35% 0px -60% 0px' },
+      { passive: true },
     );
-    document.querySelectorAll('main section[id]').forEach((s) => observer.observe(s));
-    setActive('sobre-mi');
+    links.forEach((l) => l.addEventListener('click', () => setActive(l.dataset.nav ?? '')));
+    update();
   </script>
   <script>
     // Motion layer: reveal on scroll, pipeline runs, cursor spotlight. Skipped under reduced motion.
