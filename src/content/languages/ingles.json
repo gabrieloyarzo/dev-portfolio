@@ -4,10 +4,10 @@
   "level": "Avanzado",
   "certifications": [
     {
-      "label": "CEFR C1+",
+      "label": "Cambridge English Placement Test (C1 or above)",
       "credential": "PF4RA-CZ8ZJ",
       "featured": false,
-      "note": "Test taken in an English class; issuer unknown and no verifiable certificate found (2026-12-30). Hidden until the issuer and a verifiable document are found."
+      "note": "Cambridge English Placement Test, Cambridge University Press & Assessment, taken 2022-11-21 via Universidad de Los Lagos; score 50/50 (C1 or above). Placement test, not a certification; hidden by owner decision 2026-12-30 (show only verifiable credentials, ADR-0017 rule 6)."
     },
     { "label": "EFSET C2", "credential": "MXGoyM" }
   ]
