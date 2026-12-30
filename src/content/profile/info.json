@@ -3,7 +3,7 @@
   "title": "Ingeniero de Datos",
   "location": "Osorno, Chile",
   "email": "contacto@gabrieloyarzo.com",
-  "website": "gabrieloyarzo.com",
+  "website": "gabrieloyarzo.dev",
   "phone": "+56 9 5311 6464",
   "summary": "Ingeniero de datos en salud. Diseñé y opero el data warehouse de Clínica Alemana Osorno, que integra SAP, sistemas internos y planillas operativas, con carga diaria en Airflow, dlt y dbt y reportería en Power BI y por correo. Ingeniero Civil en Informática, Universidad de Los Lagos.",
   "stages": [

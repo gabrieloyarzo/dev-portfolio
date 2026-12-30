@@ -1,4 +1,4 @@
 export const SOCIALS_URL = {
-  linkedIn: 'https://www.linkedin.com/in/gabriel-oyarzo-ram%C3%ADrez-463298274/',
+  linkedIn: 'https://www.linkedin.com/in/gabrieloyarzo/',
   mail: 'mailto:contacto@gabrieloyarzo.com',
 } as const;

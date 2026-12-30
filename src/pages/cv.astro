@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { SOCIALS_URL } from '../assets/socials';
 
 const [profileEntries, experienceEntries, educationEntries, skillEntries, languageEntries] =
   await Promise.all([
@@ -61,6 +62,11 @@ const splitSentences = (s: string) => s.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚ])/);
           </li>
           <li>
             <a href={`https://${profile.website}`}>{profile.website}</a>
+          </li>
+          <li>
+            <a href={SOCIALS_URL.linkedIn}
+              >{SOCIALS_URL.linkedIn.replace(/^https:\/\/www\.|\/$/g, '')}</a
+            >
           </li>
           <li>{profile.phone}</li>
         </ul>
@@ -233,14 +239,14 @@ const splitSentences = (s: string) => s.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚ])/);
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.25rem 1rem;
-    font-size: 9pt;
+    gap: 0.25rem 0.55rem;
+    font-size: 8.5pt;
     color: #4b5563;
   }
 
   .cv-contact li::before {
     content: '·';
-    margin-right: 1rem;
+    margin-right: 0.55rem;
   }
 
   .cv-contact li:first-child::before {
