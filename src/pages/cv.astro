@@ -21,6 +21,7 @@ const langs = languageEntries.sort((a, b) => a.data.order - b.data.order);
 const languageLine = langs
   .map(({ data }) => {
     const certs = (data.certifications ?? [])
+      .filter((c) => c.featured)
       .map((c) => (c.credential ? `${c.label}, N° ${c.credential}` : c.label))
       .join('; ');
     return `${data.name} ${data.level.toLowerCase()}${certs ? ` (${certs})` : ''}`;

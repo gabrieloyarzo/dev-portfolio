@@ -3,7 +3,12 @@
   "name": "Inglés",
   "level": "Avanzado",
   "certifications": [
-    { "label": "CEFR C1+", "credential": "PF4RA-CZ8ZJ" },
+    {
+      "label": "CEFR C1+",
+      "credential": "PF4RA-CZ8ZJ",
+      "featured": false,
+      "note": "Test taken in an English class; issuer unknown and no verifiable certificate found (2026-12-30). Hidden until the issuer and a verifiable document are found."
+    },
     { "label": "EFSET C2", "credential": "MXGoyM" }
   ]
 }

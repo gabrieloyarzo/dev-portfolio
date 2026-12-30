@@ -399,7 +399,10 @@ const email = SOCIALS_URL.mail.replace('mailto:', '');
               {
                 languages
                   .map(({ data }) => {
-                    const certs = data.certifications?.map((c) => c.label).join(' y ');
+                    const certs = data.certifications
+                      ?.filter((c) => c.featured)
+                      .map((c) => c.label)
+                      .join(' y ');
                     return `${data.name} ${data.level.toLowerCase()}${certs ? ` (${certs})` : ''}`;
                   })
                   .join(', ')

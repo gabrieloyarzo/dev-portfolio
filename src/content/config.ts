@@ -100,6 +100,9 @@ export const languages = defineCollection({
         z.object({
           label: z.string(),
           credential: z.string().optional(),
+          // Master record (ADR-0017 rule 15): hidden entries stay on file but are not shown.
+          featured: z.boolean().default(true),
+          note: z.string().optional(),
         }),
       )
       .optional(),
